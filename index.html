@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code Tips — 初心者から上級者まで使える頼み方チートシート</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory-light: #faf9f5;
+      --ivory-medium: #f0eee6;
+      --ivory-dark: #e8e6dc;
+      --slate-dark: #141413;
+      --slate-medium: #3d3d3a;
+      --slate-light: #5e5d59;
+      --cloud-medium: #b0aea5;
+      --cloud-light: #d1cfc5;
+      --white: #ffffff;
+      --accent: #c6613f;
+      --border: rgba(20,20,19,0.1);
+      --border-strong: rgba(20,20,19,0.2);
+      --lv1-bg: #e8f5e9; --lv1-text: #2e7d32;
+      --lv2-bg: #fff3e0; --lv2-text: #e65100;
+      --lv3-bg: #f3e5f5; --lv3-text: #6a1b9a;
+      --font-sans: 'Inter', Arial, sans-serif;
+      --font-serif: 'Lora', Georgia, serif;
+      --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+      --r-s: 4px; --r-m: 8px; --r-l: 16px; --r-pill: 100vw;
+      --nav-h: 56px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 8px); }
+    body {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--slate-dark);
+      background: var(--ivory-light);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    .site-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--ivory-light);
+      border-bottom: 1px solid var(--border);
+      height: var(--nav-h);
+      display: flex; align-items: center;
+      padding: 0 1rem; gap: 0.875rem;
+    }
+    .nav-title {
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.9375rem;
+      color: var(--slate-dark); text-decoration: none; white-space: nowrap; flex-shrink: 0;
+    }
+    .nav-chips {
+      display: flex; gap: 0.375rem;
+      overflow-x: auto; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; flex: 1;
+    }
+    .nav-chips::-webkit-scrollbar { display: none; }
+    .nav-chip {
+      display: inline-flex; align-items: center; gap: 0.25rem;
+      padding: 0.25rem 0.75rem; border-radius: var(--r-pill);
+      font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500;
+      text-decoration: none; white-space: nowrap;
+      border: 1.5px solid var(--border-strong); color: var(--slate-light);
+      background: transparent; cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .nav-chip:hover { background: var(--slate-dark); color: var(--ivory-light); border-color: var(--slate-dark); }
+    .nav-chip.chip-b { border-color: var(--lv1-text); color: var(--lv1-text); }
+    .nav-chip.chip-b:hover, .nav-chip.chip-b.active { background: var(--lv1-text); color: #fff; border-color: var(--lv1-text); }
+    .nav-chip.chip-i { border-color: var(--lv2-text); color: var(--lv2-text); }
+    .nav-chip.chip-i:hover, .nav-chip.chip-i.active { background: var(--lv2-text); color: #fff; border-color: var(--lv2-text); }
+    .nav-chip.chip-a { border-color: var(--lv3-text); color: var(--lv3-text); }
+    .nav-chip.chip-a:hover, .nav-chip.chip-a.active { background: var(--lv3-text); color: #fff; border-color: var(--lv3-text); }
+    .nav-chip.chip-r.active { background: var(--slate-dark); color: var(--ivory-light); border-color: var(--slate-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 3rem 1.25rem 2.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-eye {
+      font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.875rem;
+    }
+    .hero-title {
+      font-family: var(--font-sans);
+      font-size: clamp(2rem, 9vw, 3.75rem);
+      font-weight: 700; line-height: 1.05;
+      color: var(--slate-dark); letter-spacing: -0.025em;
+      margin-bottom: 1rem;
+    }
+    .hero-sub {
+      font-family: var(--font-serif); font-size: 1rem;
+      color: var(--slate-light); line-height: 1.7;
+      max-width: 34rem; margin: 0 auto 1.75rem;
+    }
+    .hero-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.3rem 0.8rem; border-radius: var(--r-pill);
+      font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .badge-b { background: var(--lv1-bg); color: var(--lv1-text); }
+    .badge-i { background: var(--lv2-bg); color: var(--lv2-text); }
+    .badge-a { background: var(--lv3-bg); color: var(--lv3-text); }
+
+    /* ── LAYOUT ── */
+    .content { max-width: 50rem; margin: 0 auto; padding: 0 1.25rem 5rem; }
+
+    /* ── LEVEL SECTION ── */
+    .lv-section { padding-top: 3rem; }
+    .lv-head {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px solid var(--border-strong);
+      margin-bottom: 1.25rem;
+    }
+    .lv-title {
+      font-family: var(--font-sans); font-size: 1.25rem; font-weight: 700;
+      color: var(--slate-dark); margin-bottom: 0.2rem;
+    }
+    .lv-desc { font-family: var(--font-serif); font-size: 0.875rem; color: var(--slate-light); }
+
+    /* ── ACCORDION ── */
+    .accordion { display: flex; flex-direction: column; gap: 0.5rem; }
+    .acc-item {
+      background: var(--white);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-l);
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    .acc-item:hover { box-shadow: 0 2px 12px rgba(20,20,19,0.07); }
+    .acc-item.open { box-shadow: 0 4px 20px rgba(20,20,19,0.1); }
+    .acc-trigger {
+      display: flex; align-items: center; gap: 0.75rem;
+      width: 100%; padding: 0.9375rem 1.125rem;
+      background: none; border: none; cursor: pointer; text-align: left;
+      transition: background 0.15s;
+    }
+    .acc-trigger:hover { background: var(--ivory-medium); }
+    .acc-item.open .acc-trigger {
+      background: var(--ivory-medium);
+      border-bottom: 1px solid var(--border);
+    }
+    .acc-chap {
+      font-family: var(--font-mono); font-size: 0.625rem; font-weight: 500;
+      color: var(--cloud-medium); letter-spacing: 0.04em;
+      text-transform: uppercase; flex-shrink: 0; min-width: 2.25rem;
+    }
+    .acc-title-wrap { flex: 1; min-width: 0; }
+    .acc-title {
+      font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600;
+      color: var(--slate-dark); line-height: 1.3;
+    }
+    .acc-preview {
+      font-family: var(--font-serif); font-size: 0.75rem;
+      color: var(--slate-light); margin-top: 0.125rem;
+      line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .acc-right { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+    .acc-icon {
+      width: 18px; height: 18px; color: var(--cloud-medium);
+      transition: transform 0.25s; flex-shrink: 0;
+    }
+    .acc-item.open .acc-icon { transform: rotate(180deg); }
+    .acc-body { display: none; padding: 1.25rem 1.25rem 1.5rem; }
+    .acc-item.open .acc-body { display: block; }
+
+    /* ── CONTENT BLOCKS ── */
+    .cb { margin-bottom: 1.375rem; }
+    .cb:last-child { margin-bottom: 0; }
+    .cb-label {
+      font-family: var(--font-sans); font-size: 0.625rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    .lb-how { color: var(--accent); }
+    .lb-result { color: var(--lv2-text); }
+    .lb-tips { color: var(--lv1-text); }
+    .lb-adv { color: var(--lv3-text); }
+
+    pre {
+      background: var(--slate-dark); color: #e8e6dc;
+      padding: 0.875rem 1rem; border-radius: var(--r-m);
+      font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.65;
+      overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.375rem 0;
+    }
+    code {
+      font-family: var(--font-mono); font-size: 0.85em;
+      background: var(--ivory-medium); padding: 0.1em 0.35em;
+      border-radius: var(--r-s); color: var(--accent);
+    }
+    pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+
+    .body-text { font-family: var(--font-serif); font-size: 0.9375rem; line-height: 1.7; color: var(--slate-dark); }
+    .body-text p { margin-bottom: 0.75rem; }
+    .body-text p:last-child { margin-bottom: 0; }
+    .body-text ul { padding-left: 1.375rem; margin-bottom: 0.75rem; }
+    .body-text li { margin-bottom: 0.35rem; }
+    .body-text strong { font-weight: 600; }
+
+    .tip-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    .tip-list li {
+      position: relative; padding-left: 1.375rem;
+      font-family: var(--font-serif); font-size: 0.9rem; line-height: 1.65; color: var(--slate-dark);
+    }
+    .tip-list li::before {
+      content: "→"; color: var(--accent);
+      font-family: var(--font-sans); font-weight: 700;
+      position: absolute; left: 0; top: 0.05em;
+    }
+
+    .sub-sec { margin-bottom: 1.375rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+    .sub-sec:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .sub-title {
+      font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600;
+      color: var(--slate-dark); margin-bottom: 0.625rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .sub-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--cloud-medium); }
+
+    .callout {
+      background: var(--ivory-medium); border-left: 3px solid var(--accent);
+      border-radius: 0 var(--r-m) var(--r-m) 0;
+      padding: 0.75rem 0.875rem; margin: 0.625rem 0;
+    }
+    .callout p { font-family: var(--font-serif); font-size: 0.875rem; line-height: 1.65; color: var(--slate-dark); }
+
+    .note {
+      font-family: var(--font-serif); font-size: 0.8125rem;
+      color: var(--slate-light); margin: 0.375rem 0;
+    }
+
+    /* ── ROADMAP ── */
+    .roadmap-section { padding-top: 3rem; }
+    .rm-head { margin-bottom: 2rem; padding-bottom: 1.25rem; border-bottom: 2px solid var(--border-strong); }
+    .rm-title { font-family: var(--font-sans); font-size: 1.25rem; font-weight: 700; color: var(--slate-dark); }
+    .rm-sub { font-family: var(--font-serif); font-size: 0.875rem; color: var(--slate-light); margin-top: 0.3rem; }
+    .rm-group { margin-bottom: 2rem; }
+    .rm-group-title {
+      display: flex; align-items: center; gap: 0.625rem;
+      font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600;
+      color: var(--slate-dark); margin-bottom: 0.75rem;
+    }
+    .rm-meta { font-family: var(--font-sans); font-size: 0.75rem; color: var(--cloud-medium); font-weight: 400; }
+    .rm-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+    .rm-item {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.75rem 0.875rem;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--r-m); cursor: pointer; user-select: none;
+      transition: background 0.15s;
+    }
+    .rm-item:hover { background: var(--ivory-medium); }
+    .rm-item.checked { opacity: 0.55; }
+    .rm-item.checked .rm-text { text-decoration: line-through; color: var(--cloud-medium); }
+    .rm-box {
+      width: 20px; height: 20px; border: 2px solid var(--cloud-light); border-radius: var(--r-s);
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      margin-top: 0.05rem; transition: all 0.15s; background: transparent;
+    }
+    .rm-item.checked .rm-box { background: var(--slate-dark); border-color: var(--slate-dark); }
+    .rm-check { display: none; }
+    .rm-item.checked .rm-check { display: block; }
+    .rm-text { font-family: var(--font-serif); font-size: 0.9rem; line-height: 1.55; color: var(--slate-dark); transition: color 0.15s; }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--slate-dark); color: var(--ivory-light);
+      text-align: center; padding: 2.5rem 1rem; margin-top: 3rem;
+    }
+    .footer-logo { font-family: var(--font-sans); font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .footer-note { font-family: var(--font-sans); font-size: 0.75rem; color: var(--cloud-medium); line-height: 1.7; }
+
+    /* ── RESPONSIVE ── */
+    @media (min-width: 600px) {
+      .hero { padding: 4rem 2rem 3rem; }
+      .content { padding: 0 2rem 5rem; }
+      .acc-trigger { padding: 1.125rem 1.5rem; }
+      .acc-body { padding: 1.5rem 1.5rem 1.75rem; }
+      .acc-title { font-size: 0.9375rem; }
+      .acc-preview { font-size: 0.8125rem; }
+    }
+    @media (min-width: 768px) {
+      .site-nav { padding: 0 2rem; }
+      .nav-title { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <a href="#" class="nav-title">Claude Code Tips</a>
+  <div class="nav-chips">
+    <a href="#level-1" class="nav-chip chip-b">🌱 初心者</a>
+    <a href="#level-2" class="nav-chip chip-i">🌿 中級</a>
+    <a href="#level-3" class="nav-chip chip-a">🌳 上級</a>
+    <a href="#roadmap" class="nav-chip chip-r">📍 ロードマップ</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-eye">Cheat Sheet</p>
+  <h1 class="hero-title">Claude Code Tips</h1>
+  <p class="hero-sub">「こんな感じで頼むと、こんな風に動く」をまとめたチートシート。網羅性重視で、深掘りはせず「まず使えること」を優先。</p>
+  <div class="hero-badges">
+    <span class="badge badge-b"><span class="dot"></span>初心者 0〜6章</span>
+    <span class="badge badge-i"><span class="dot"></span>中級 7〜13章</span>
+    <span class="badge badge-a"><span class="dot"></span>上級 14〜22章</span>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- ════════════════════════════════
+       LEVEL 1 — 初心者
+  ════════════════════════════════ -->
+  <section id="level-1" class="lv-section">
+    <div class="lv-head">
+      <div>
+        <h2 class="lv-title">最初の1週間</h2>
+        <p class="lv-desc">0章〜6章 · まず使えることを優先する基礎</p>
+      </div>
+      <span class="badge badge-b"><span class="dot"></span>初心者</span>
+    </div>
+    <div class="accordion">
+
+      <!-- Ch.0 -->
+      <div class="acc-item" id="ch0">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.0</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">始める前に（超初心者向け）</div>
+            <div class="acc-preview">日本語で話しかけていい。固まったらEsc。やりがちな失敗あるある</div>
+          </div>
+          <div class="acc-right">
+            <span class="badge badge-b" style="font-size:0.6875rem;padding:0.2rem 0.6rem;"><span class="dot"></span>必読</span>
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+
+          <div class="sub-sec">
+            <h3 class="sub-title"><span class="sub-num">0-1</span> 基本、日本語でそのまま頼んでいい</h3>
+            <div class="body-text"><p>スラッシュコマンドを覚えなくても、思いついたことをそのまま自然言語で書けば大体動く。</p></div>
+            <pre><code>このバグを直して
+新しいページを追加して、ヘッダーは既存のものを使い回して</code></pre>
+            <div class="callout"><p>スラッシュコマンドは「よく使う操作のショートカット」であって必須ではない。まずは普通に話しかければいい。</p></div>
+          </div>
+
+          <div class="sub-sec">
+            <h3 class="sub-title"><span class="sub-num">0-2</span> 「ファイルを編集してもいい？」と毎回聞かれるのは正常</h3>
+            <div class="body-text">
+              <p>デフォルトでは書き込みやコマンド実行の前に確認を求めてくる。事故防止の標準動作で、故障ではない。</p>
+              <ul>
+                <li>毎回答えるのが面倒なら <code>Shift+Tab</code> を1回押すと<strong>自動承認モード</strong>に切り替わる</li>
+                <li>本番運用中のファイルを触るときは切っておく方が安全</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sub-sec">
+            <h3 class="sub-title"><span class="sub-num">0-3</span> 固まった・止まりたいときの基本操作</h3>
+            <div class="body-text">
+              <ul>
+                <li><code>Esc</code> を1回 — 今の処理を中断する</li>
+                <li><code>Esc</code> を2回 — 直前の変更を巻き戻す（5章で詳述）</li>
+                <li><code>Ctrl+C</code> — ターミナルごと強制終了</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sub-sec">
+            <h3 class="sub-title"><span class="sub-num">0-4</span> 初心者がやりがちな失敗あるある</h3>
+            <div class="body-text">
+              <ul>
+                <li><strong>一度に欲張って頼みすぎる</strong> — 「ログイン機能とDB設計とUIも全部一緒に」はNG。小さいタスクに分ける方が速い</li>
+                <li><strong>Plan Modeを使わずに大きな変更をぶん投げる</strong> — 大量ファイルが書き換わって収拾がつかないパターン</li>
+                <li><strong>「直して」だけで期待値を伝えない</strong> — どう直って欲しいか一言添えると精度が上がる</li>
+                <li><strong>巻き戻せることを知らずに手作業修正してしまう</strong> — まずEsc×2を試す方が早くて安全</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Ch.1 -->
+      <div class="acc-item" id="ch1">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.1</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">CLAUDE.md — プロジェクトの「説明書」を作る</div>
+            <div class="acc-preview">毎セッション自動読み込み。一度作れば毎回説明不要に</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>/init</code></pre>
+            <p class="note">または自然言語で：</p>
+            <pre><code>このプロジェクトの構成・技術スタック・コーディング規約を調べて、CLAUDE.mdにまとめて。</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>リポジトリを自動スキャンして技術スタック・ディレクトリ構成・ビルドコマンドなどを推測し <code>CLAUDE.md</code> を生成する</li>
+              <li>一度作ると<strong>毎セッション自動的に読み込まれる</strong>ので、毎回プロジェクト説明が不要になる</li>
+              <li>グローバル版は <code>~/.claude/CLAUDE.md</code>（全プロジェクト共通）、プロジェクト版はリポジトリルートに置く</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>自動生成後、「テストは <code>npm run test</code> で実行して」のように自分の流儀を追記すると精度が上がる</li>
+              <li>「CLAUDE.mdに〇〇を追記して」と頼めば Claude 自身に編集させられる</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-adv">応用（中級）</p>
+            <ul class="tip-list">
+              <li>共通ルールはグローバルに、プロジェクト固有のものはローカルに分ける二層運用がおすすめ</li>
+              <li>肥大化してきたら「読みにくくなってきたので構成を整理して」と頼めばOK</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.2 -->
+      <div class="acc-item" id="ch2">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.2</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">Plan Mode — 先に計画だけ立てる</div>
+            <div class="acc-preview">実際の変更なし。「何をどの順番でなぜ変更するか」を先に確認</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>Shift+Tab を2回押してPlan Modeに入る</code></pre>
+            <p class="note">その1回だけなら：</p>
+            <pre><code>/plan（の後に依頼内容を続ける）</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>ファイルの読み込み・依存関係の調査だけ行い、<strong>実際の変更（書き込み）は一切しない</strong></li>
+              <li>「何をどの順番で、なぜ変更するか」という計画をテキストで提示し、承認を待つ</li>
+              <li>「この手順を削って」と返すと、承認まで何度でも計画を修正できる</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li><strong>3ファイル以上・スキーマ変更・セキュリティ関連</strong>には必ず使うと事故が減る</li>
+              <li>慣れないうちは「最初の1ヶ月はPlan Modeを常時オン」が定石。footer に <code>plan mode on</code> と表示される</li>
+              <li><code>/plan</code> は次の1回だけ、Plan Mode（Shift+Tab×2）はセッション全体に効く持続モード</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.3 -->
+      <div class="acc-item" id="ch3">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.3</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">@ でファイルを直接指定する</div>
+            <div class="acc-preview">補完で選ぶだけ。Claude がファイルを探す手間を省く</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>@src/components/Header.tsx のpropsの型を直して</code></pre>
+            <pre><code>@fileA @fileB の差分を見て</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>タイプ中にファイルパスの補完候補が出て、選んで確定できる</li>
+              <li>Claude が「推測でこのファイルだろう」と探す手間を省き、的確にフォーカスする</li>
+              <li>複数ファイルを並べて指定することも可能</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>大きいリポジトリでファイル探索に時間がかかるときは、@ タグで的を絞るのが手っ取り早い</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.4 -->
+      <div class="acc-item" id="ch4">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.4</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">コンテキストを掃除する（/compact・/clear・/context）</div>
+            <div class="acc-preview">セッションが長引いたら定期的に掃除。応答品質を保つ</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>/compact   # 会話を要約・圧縮する
+/clear     # 会話履歴を完全リセット
+/context   # 現在の使用率を確認</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li><code>/compact</code>：会話を要約圧縮。文脈を保ちつつトークン消費を抑える</li>
+              <li><code>/clear</code>：会話履歴を完全にリセット（ファイルや CLAUDE.md は引き続き読み込まれる）</li>
+              <li><code>/context</code>：今どれくらいコンテキストを使っているかをパーセンテージで確認できる</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>新しいタスクに切り替えるときは <code>/clear</code> が定石。古い文脈を引きずらせない方が速くて正確</li>
+              <li>応答が雑になってきたと感じたら <code>/compact</code> を試す</li>
+              <li><code>/context</code> で使用率を確認する習慣をつけておくといい</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.5 -->
+      <div class="acc-item" id="ch5">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.5</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">自動チェックポイント — 壊れたら戻す</div>
+            <div class="acc-preview">Esc×2で直前の状態に巻き戻し。まず試してみること</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>Escキーを2回押す</code></pre>
+            <p class="note">または：</p>
+            <pre><code>/rewind
+直前の変更を取り消して</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>Claude Code は変更前に自動でスナップショットを取っている</li>
+              <li>Esc を2回押すと、直前の状態に巻き戻る</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>「うわ、壊れた」となったときに焦って手で直そうとせず、まず巻き戻しを試す</li>
+              <li>節目では git commit しておくとさらに安心</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.6 -->
+      <div class="acc-item" id="ch6">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.6</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">まず使う3つのスラッシュコマンド</div>
+            <div class="acc-preview">/help / /clear / /compact の3つだけ覚えればOK</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">この3つだけ覚える</p>
+            <pre><code>/help     → コマンド一覧を表示する
+/clear    → 会話をリセットする
+/compact  → 会話を圧縮する</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>「何があるか分からなくなったら <code>/help</code>」「区切りをつけたいなら <code>/clear</code> か <code>/compact</code>」で当面は困らない</li>
+              <li>残りは必要になったときに7章を見ればいい</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /accordion lv1 -->
+  </section>
+
+
+  <!-- ════════════════════════════════
+       LEVEL 2 — 中級
+  ════════════════════════════════ -->
+  <section id="level-2" class="lv-section">
+    <div class="lv-head">
+      <div>
+        <h2 class="lv-title">慣れてきたら</h2>
+        <p class="lv-desc">7章〜13章 · 効率と精度を上げる中級テクニック</p>
+      </div>
+      <span class="badge badge-i"><span class="dot"></span>中級</span>
+    </div>
+    <div class="accordion">
+
+      <!-- Ch.7 -->
+      <div class="acc-item" id="ch7">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.7</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">ビルトインスラッシュコマンド一覧</div>
+            <div class="acc-preview">/review /diff /cost /model など。全部覚えなくて大丈夫</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">よく使うコマンド</p>
+            <pre><code>/review           → 現在の変更をレビューしてもらう
+/security-review  → セキュリティ観点でコードを見てもらう
+/diff             → 変更内容を確認する
+/cost             → セッションのコストを確認する
+/model            → モデルを切り替える（例: /model opus）
+/agents           → サブエージェントの一覧・設定
+/mcp              → 接続中のMCPサーバーを確認
+/goal             → セッション目標を固定する（8章）
+/btw              → 本筋を汚さず脱線を扱う（8章）
+/resume           → 過去のセッションを再開する
+/branch           → 作業を分岐させる</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>全部覚える必要なし。<code>/help</code> を打てば一覧が出る</li>
+              <li>モデル切り替え（<code>/model</code>）は地味に重要：複雑な設計は高性能モデル、単純作業は軽量モデルに切り替えるとコスト最適化できる</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.8 -->
+      <div class="acc-item" id="ch8">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.8</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">長いセッションでの「迷子防止」（/goal・/btw）</div>
+            <div class="acc-preview">/goal で目標を固定 / /btw で脱線を本筋から切り離す</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>/goal このセッションの目標は「ログイン機能の実装」に固定して
+/btw ちょっと余談だけど、このライブラリの別バージョンも気になる</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li><code>/goal</code>：設定した目標に向かって動き続ける。長時間・多ターンのセッションで本題から逸れにくくなる</li>
+              <li><code>/btw</code>：脱線・雑談を本筋のスレッドから分離して扱う。メインのコンテキストを汚さない</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>数時間かけて1つの機能を作り込むセッションでは、最初に <code>/goal</code> を設定しておく</li>
+              <li>「本題とは関係ないけど聞きたい」という場面で <code>/btw</code> を使う</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.9 -->
+      <div class="acc-item" id="ch9">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.9</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">カスタムスラッシュコマンド — よく使う依頼を「型」にする</div>
+            <div class="acc-preview">Markdownファイル1つで独自コマンドを作る</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう作る</p>
+            <p class="note"><code>.claude/commands/test.md</code>（プロジェクト用）または <code>~/.claude/commands/test.md</code>（個人用）を作成：</p>
+            <pre><code>ソリューション全体のテストを実行して結果を報告して。
+失敗したテストがあればエラーを分析し、修正案を提示して。</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-how">こう使う</p>
+            <pre><code>/test</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>Markdown ファイルの内容がそのままプロンプトとして Claude に渡される</li>
+              <li><code>$ARGUMENTS</code> 変数を使うと <code>/test login機能</code> のように引数を渡せる</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>「毎回似たような頼み方をしているな」と思ったら、迷わずコマンド化する</li>
+              <li>「〇〇前は必ず△△を確認してから進めて」のようなチェックリスト系コマンドを作ると安全</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.10 -->
+      <div class="acc-item" id="ch10">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.10</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">Skills — コマンドの上位互換</div>
+            <div class="acc-preview">補助ファイルも持てるフォルダ型テンプレート。明示しなくても自動で使われる</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>.claude/skills/pdf-report/ にSKILL.mdを作って、PDFレポート生成の手順をまとめて。</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>スラッシュコマンドと違い、<strong>Claude が文脈から自動的に「これはそのスキルが関係してるな」と判断して使ってくれる</strong></li>
+              <li>フォルダ構成にすることで、補助ファイル（テンプレートやスクリプト）も一緒に持たせられる</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>「毎回パターンが同じだけど、補足ファイルやロジックが要る」ものはコマンドよりスキルが向く</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.11 -->
+      <div class="acc-item" id="ch11">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.11</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">Hooks — 「必ずこれをやらせる」を自動化する</div>
+            <div class="acc-preview">ツール実行の前後にスクリプトを自動実行。lint・フォーマット・ガードレール</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>/hooks</code></pre>
+            <p class="note">または自然言語で：</p>
+            <pre><code>ファイル編集が終わるたびに自動でPrettierを走らせるフックを設定して。</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li><code>PreToolUse</code>（実行前）、<code>PostToolUse</code>（実行後）などのタイミングでスクリプトを自動実行</li>
+              <li>例：書き込み前にlintを強制、危険な <code>rm -rf</code> をブロック、編集後に自動フォーマット</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>「毎回お願いするのを忘れる」系の作業はHooksに固定化すると安心</li>
+              <li>JSON を手で書くのが面倒なら <code>/hooks</code> の対話UIに頼るのが楽</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-adv">応用（中級）</p>
+            <ul class="tip-list">
+              <li><code>PermissionRequest</code> フックを使うと、特定の操作（本番ファイルへの書き込みなど）だけ自動的に拒否するガードレールも作れる</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.12 -->
+      <div class="acc-item" id="ch12">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.12</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">コスト・モデルの使い分け</div>
+            <div class="acc-preview">単純作業は軽量、設計判断は高性能。/cost で確認しながら最適化</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>/cost
+/model opus    # 複雑な設計・リファクタリング向け
+/model sonnet  # 通常の日常的コーディング向け
+/model haiku   # 単純な探索・軽い調査向け</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li><code>/cost</code> で現在のセッションの消費トークン・コストを確認できる</li>
+              <li>モデルを切り替えると、以降のやり取りはそのモデルで処理される</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li><strong>単純な探索→軽量、日常コーディング→標準、難しい設計判断・セキュリティ分析→高性能</strong></li>
+              <li>「計画は高性能モデル、実行は標準モデルで」という組み合わせ運用も可能</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.13 -->
+      <div class="acc-item" id="ch13">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.13</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">「最初の質問」を引き出す頼み方（AskUserQuestion）</div>
+            <div class="acc-preview">コードを書く前に選択UIで確認させる。Plan Modeとの相性◎</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>この機能追加には実装方針の選択肢がありそうなら、
+コードを書く前に質問の形で確認して。</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>ターミナル上にラジオボタン/チェックボックスのような選択UIが出て、選んで答えられる</li>
+              <li>推奨案がある場合は先頭に出て "(Recommended)" と表示される</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li><strong>この機能はメインセッションでのみ使える</strong>（サブエージェントには使われない）ので、重要な判断をサブエージェントに委ねないこと</li>
+              <li>Plan Mode と組み合わせると、計画段階で必要な確認をまとめて聞いてくれる</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /accordion lv2 -->
+  </section>
+
+
+  <!-- ════════════════════════════════
+       LEVEL 3 — 上級
+  ════════════════════════════════ -->
+  <section id="level-3" class="lv-section">
+    <div class="lv-head">
+      <div>
+        <h2 class="lv-title">さらに発展</h2>
+        <p class="lv-desc">14章〜22章 · 本格活用・自動化・チーム展開</p>
+      </div>
+      <span class="badge badge-a"><span class="dot"></span>上級</span>
+    </div>
+    <div class="accordion">
+
+      <!-- Ch.14 -->
+      <div class="acc-item" id="ch14">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.14</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">サブエージェント</div>
+            <div class="acc-preview">調査・要約専用。メインの会話を汚さず並行調査させる</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>この調査はサブエージェントに任せて、要約だけ教えて。</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>別のコンテキストウィンドウで調査が走り、メインの会話には要約結果だけが返ってくる</li>
+              <li><code>Explore</code>（コードベース探索）や <code>Plan</code> などビルトインの専用サブエージェントが自動的に選ばれることもある</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>サブエージェントは質問できないので、<strong>判断より「調べて要約してくる」系の作業</strong>に向いている</li>
+              <li>サブエージェント同士のネストは不可。多段階委任はメインスレッドから順にチェーン</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-adv">応用（中級〜上級）</p>
+            <p class="note"><code>.claude/agents/</code> にカスタムサブエージェントを定義できる：</p>
+            <pre><code>---
+name: protocol-researcher
+description: SMPTE/DMX/MIDI/OSC等のAVプロトコルの技術調査専用。
+tools: WebSearch, WebFetch, Read, Grep
+---
+調査し、要約と参考リンクのみをメインエージェントに返してください。</code></pre>
+            <p class="note">呼び出しは <code>protocol-researcher サブエージェントを使って〇〇を調べて</code> のように名前で指定</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.15 -->
+      <div class="acc-item" id="ch15">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.15</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">Agent Teams / 並列エージェント</div>
+            <div class="acc-preview">複数エージェントが同時並行。大規模タスク向けの上位概念</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>この3つの調査タスクを、並列で動くエージェントに分担させて進めて。</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>複数のエージェントが同時に立ち上がり、それぞれ独立したタスクを進める</li>
+              <li>サブエージェント（14章）が「1回投げて要約をもらう」のに対し、Agent Teams は複数の自律的なエージェントが並行して動く</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>大規模な調査や独立性の高い複数タスク（複数ページのデザイン案を同時に試作するなど）に向いている</li>
+              <li>学習中は無理に使う必要なし。「規模が大きくなってきたら検討」くらいの位置づけでOK</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.16 -->
+      <div class="acc-item" id="ch16">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.16</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">Worktree — 複数ブランチを並行して触る</div>
+            <div class="acc-preview">mainに影響せず別ブランチで作業。複数セッションで比較検証</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>このバグ修正用に新しいworktreeを作って、
+mainブランチには影響を与えずに作業して。</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>git の worktree 機能を使って、同じリポジトリの別ブランチを別フォルダとして同時展開する</li>
+              <li>Claude Code のセッションを分けて同時に走らせることで、並行作業が可能</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>「今の実装を維持しつつ、別の実装方法も試してみたい」という比較検証に向いている</li>
+              <li>複数の Claude Code セッションを同時に開いて、それぞれ別の worktree で作業させるのが一般的</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.17 -->
+      <div class="acc-item" id="ch17">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.17</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">MCPサーバー連携 — 外部サービスと繋ぐ</div>
+            <div class="acc-preview">GitHub・Slack・Google Driveなどを Claude から直接操作</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>/mcp  # 接続状況を確認</code></pre>
+            <pre><code>GitHubのIssue一覧を確認して、優先度の高いものから3つ教えて。</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>接続済みの MCP サーバー（GitHub、Slack、Google Drive など）経由で、外部サービスのデータを直接取得・操作できる</li>
+              <li>「ファイルを読む」「コマンドを叩く」のと同じ感覚で外部サービスの情報を扱える</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>GitHub 連携（Issue・PR管理）が特に使いやすい</li>
+              <li>新しい連携が必要なときは「〇〇と連携したい」と伝えると、設定方法を案内してくれる</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.18 -->
+      <div class="acc-item" id="ch18">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.18</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">ヘッドレスモード — スクリプト・CI/CDに組み込む</div>
+            <div class="acc-preview">対話なし一回実行。cronジョブやCI/CDパイプラインに使える</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む（ターミナルから）</p>
+            <pre><code>claude -p "このリポジトリのテストを実行して、失敗したら理由を出力して"</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>対話モードではなく、1回限りの実行として結果をそのまま標準出力に返す</li>
+              <li>スクリプトや cron ジョブ、CI/CD パイプラインに組み込める</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>「毎晩定期的にこのチェックをさせたい」といった定型処理の自動化に最適</li>
+              <li>対話が必要な複雑な判断はヘッドレスモードには向かない。シンプルなタスクから試す</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.19 -->
+      <div class="acc-item" id="ch19">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.19</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">プラグイン・マーケットプレイス — 設定をまとめて配布</div>
+            <div class="acc-preview">スキル・コマンド・Hooksをひとまとめ。チーム展開にも</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>/plugin</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>スキル・サブエージェント・スラッシュコマンド・Hooks などをひとまとめにした「プラグイン」を、GitHub リポジトリ経由でインストールできる</li>
+              <li>Anthropic 公式のマーケットプレイスからも選べる</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>自分用に組んだ Hooks・コマンドをプラグイン化しておくと、別のマシンでも同じ環境をすぐ再現できる</li>
+              <li>チームで運用する場合、新しく入った人に同じ安全設定を配るのにも使える</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.20 -->
+      <div class="acc-item" id="ch20">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.20</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">画像・スクリーンショットを使った頼み方</div>
+            <div class="acc-preview">見た目の問題は貼った方が圧倒的に伝わる</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>（スクリーンショットを貼り付けて）
+このUIのレイアウト崩れを直して</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>画像を読み取り、見た目の問題点を理解した上で該当コードを修正してくれる</li>
+              <li>エラー画面のスクリーンショットを貼って「このエラーを直して」という使い方もできる</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>言葉で説明しづらいレイアウト崩れやデザインの違和感は、スクショを貼った方が圧倒的に速い</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.21 -->
+      <div class="acc-item" id="ch21">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.21</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">GitHub PRとの連携</div>
+            <div class="acc-preview">PRが作られると自動でレビュー。バグとセキュリティ問題に特化させる</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>/install-github-app</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>GitHub App をインストールし、PR が作られると自動で Claude がレビューしてくれるようになる</li>
+              <li>レビュー用プロンプトを絞ることで実用的なレビューに（デフォルトはやや冗長）：</li>
+            </ul>
+            <pre><code>direct_prompt: |
+  このプルリクエストをレビューし、バグとセキュリティ上の問題のみ報告して。
+  簡潔に。</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>実際のロジックエラー・セキュリティ問題を見つけてくれることが多い</li>
+              <li>プロンプトの絞り込みで「うるさいだけのレビュー」を回避できる</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ch.22 -->
+      <div class="acc-item" id="ch22">
+        <button class="acc-trigger" aria-expanded="false">
+          <span class="acc-chap">Ch.22</span>
+          <div class="acc-title-wrap">
+            <div class="acc-title">並列・バックグラウンド実行</div>
+            <div class="acc-preview">時間のかかる処理をバックグラウンドへ。/loop で定期実行も</div>
+          </div>
+          <div class="acc-right">
+            <svg class="acc-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><polyline points="5 8 10 13 15 8"/></svg>
+          </div>
+        </button>
+        <div class="acc-body">
+          <div class="cb">
+            <p class="cb-label lb-how">こう頼む</p>
+            <pre><code>このテストはバックグラウンドで実行して。終わったら教えて。</code></pre>
+            <pre><code>/loop 10m /test   # 10分おきにテストを自動再実行</code></pre>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-result">どう返ってくるか</p>
+            <ul class="tip-list">
+              <li>時間のかかるコマンド（テスト・ビルドなど）をバックグラウンドに回し、完了したら通知してくれる</li>
+              <li>会話をブロックせずに他の作業を続けられる</li>
+            </ul>
+          </div>
+          <div class="cb">
+            <p class="cb-label lb-tips">Tips</p>
+            <ul class="tip-list">
+              <li>デプロイ確認やビルド待ちなど「待つだけの作業」はバックグラウンド化すると効率的</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /accordion lv3 -->
+  </section>
+
+
+  <!-- ════════════════════════════════
+       ROADMAP
+  ════════════════════════════════ -->
+  <section id="roadmap" class="roadmap-section">
+    <div class="rm-head">
+      <h2 class="rm-title">習熟レベル別ロードマップ</h2>
+      <p class="rm-sub">タップしてチェックしながら進められます（進捗は自動保存）</p>
+    </div>
+
+    <div class="rm-group">
+      <h3 class="rm-group-title">
+        <span class="badge badge-b"><span class="dot"></span>最初の1週間</span>
+        <span class="rm-meta">0章〜6章</span>
+      </h3>
+      <ul class="rm-list">
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">まず日本語でそのまま頼んでみる（0章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text"><code>CLAUDE.md</code> を作る（<code>/init</code>）（1章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">Plan Mode を基本オンにする（Shift+Tab×2）（2章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text"><code>@ファイル名</code> で対象を絞る習慣をつける（3章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">タスクが変わったら <code>/clear</code>、長引いたら <code>/compact</code>（4章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">壊れたら Esc×2 で戻す（5章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text"><code>/help</code> <code>/clear</code> <code>/compact</code> の3つだけ覚える（6章）</span></li>
+      </ul>
+    </div>
+
+    <div class="rm-group">
+      <h3 class="rm-group-title">
+        <span class="badge badge-i"><span class="dot"></span>慣れてきたら</span>
+        <span class="rm-meta">7章〜13章</span>
+      </h3>
+      <ul class="rm-list">
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">ビルトインコマンドを必要に応じて使う（<code>/review</code> <code>/diff</code> <code>/cost</code> など）（7章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">長いセッションでは <code>/goal</code> を最初に設定する（8章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">よく使う依頼は <code>.claude/commands/</code> でコマンド化（9章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">Hooks でルールを自動化、Skills で型を強化（10・11章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">モデルを使い分けてコストを最適化（12章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">AskUserQuestion を意識した頼み方をする（13章）</span></li>
+      </ul>
+    </div>
+
+    <div class="rm-group">
+      <h3 class="rm-group-title">
+        <span class="badge badge-a"><span class="dot"></span>さらに発展</span>
+        <span class="rm-meta">14章〜22章</span>
+      </h3>
+      <ul class="rm-list">
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">サブエージェントを「調査・要約専用」として取り入れる（14章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">Agent Teams・Worktree で並行作業（15・16章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">MCP で外部サービスと連携（17章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">ヘッドレスモードで CI/CD に組み込む（18章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">プラグインで設定をチーム展開・持ち運び（19章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">スクショを活用した修正依頼（20章）</span></li>
+        <li class="rm-item"><div class="rm-box"><svg class="rm-check" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="white" stroke-width="2"><polyline points="1.5 5 4 7.5 8.5 2"/></svg></div><span class="rm-text">GitHub PR 連携・バックグラウンド実行で運用を効率化（21・22章）</span></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-logo">Claude Code Tips</div>
+</footer>
+
+<script>
+  // ── Accordion ──
+  document.querySelectorAll('.acc-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.acc-item');
+      const willOpen = !item.classList.contains('open');
+      item.classList.toggle('open', willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+
+  // ── Roadmap checklist (with localStorage persistence) ──
+  const RM_KEY = 'ccTipsRoadmap';
+
+  function saveRM() {
+    const states = [...document.querySelectorAll('.rm-item')].map(el => el.classList.contains('checked'));
+    try { localStorage.setItem(RM_KEY, JSON.stringify(states)); } catch(e) {}
+  }
+
+  function loadRM() {
+    try {
+      const states = JSON.parse(localStorage.getItem(RM_KEY) || '[]');
+      document.querySelectorAll('.rm-item').forEach((el, i) => {
+        if (states[i]) el.classList.add('checked');
+      });
+    } catch(e) {}
+  }
+
+  document.querySelectorAll('.rm-item').forEach(item => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('checked');
+      saveRM();
+    });
+  });
+
+  loadRM();
+
+  // ── Active nav chip on scroll ──
+  const navSections = [
+    { id: 'level-1', sel: '.chip-b' },
+    { id: 'level-2', sel: '.chip-i' },
+    { id: 'level-3', sel: '.chip-a' },
+    { id: 'roadmap',  sel: '.chip-r' },
+  ];
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const sec = navSections.find(s => s.id === e.target.id);
+      if (!sec) return;
+      document.querySelectorAll('.nav-chip').forEach(c => c.classList.remove('active'));
+      document.querySelector(sec.sel)?.classList.add('active');
+    });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+
+  navSections.forEach(s => {
+    const el = document.getElementById(s.id);
+    if (el) obs.observe(el);
+  });
+</script>
+</body>
+</html>
